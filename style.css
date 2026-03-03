@@ -1,0 +1,116 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffc0cb, #ffb6d9);
+    overflow: hidden;
+    position: relative;
+}
+
+/* القلوب الطائرة */
+.heart {
+    position: absolute;
+    width: 30px;
+    pointer-events: none;
+    animation: floatUp ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) translateX(0%); opacity: 0; }
+    10% { opacity: 0.9; }
+    50% { transform: translateY(50vh) translateX(5%); }
+    75% { transform: translateY(20vh) translateX(-5%); }
+    100% { transform: translateY(-10vh) translateX(0%); opacity: 0; }
+}
+
+/* الصورة المتحركة */
+#bouncing-image {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    z-index: 5;
+    object-fit: cover;
+}
+
+/* القلب الكبير في المنتصف */
+.center-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 90px;
+    cursor: pointer;
+    z-index: 10;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.center-heart:before, .center-heart:after {
+    position: absolute;
+    content: "";
+    left: 50px;
+    top: 0;
+    width: 50px;
+    height: 80px;
+    background: #ff2e7e;
+    border-radius: 50px 50px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.center-heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+/* رسالة التهنئة */
+#msg {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+/* استايل الزرار (القديم بتاعك) */
+#msg button {
+    background-color: #ff2e7e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+/* الصور الجانبية */
+.corner-image {
+    position: fixed;
+    width: 20vw;
+    height: auto;
+    z-index: 50;
+    pointer-events: none;
+    transition: transform 1s ease-out, opacity 0.5s ease;
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    opacity: 0;
+}
+
+#image-left { bottom: 0; left: 0; transform: translate(-100%, 100%) rotate(-15deg); }
+#image-right { bottom: 0; right: 0; transform: translate(100%, 100%) rotate(15deg); }
+
+.corner-image.show { opacity: 1; transform: translate(0, 0) rotate(-15deg); }
+#image-right.show { transform: translate(0, 0) rotate(15deg); }
+#image-left.show { transform: translate(0, 0) rotate(-15deg); }
